@@ -1,3 +1,7 @@
-export default function CamperPage() {
-  return <main>Camper details</main>;
+export default function CatalogPage() {
+  return (
+    <>
+      <main>Camper details</main>;
+    </>
+  );
 }

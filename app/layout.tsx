@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { inter, manrope } from './fonts';
 import './globals.css';
 import Header from '@/components/Header/Header';
+import TanStackProvider from '@/components/TanstackProvider/TanstackProvider';
 
 const SITE_URL = process.env.SITE_URL;
 if (!SITE_URL) {
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     images: [
       {
-        url: '/public/Meta_img.jpg',
+        url: 'https://res.cloudinary.com/rvojizer/image/upload/v1795500143/Meta_img.jpg',
         alt: 'Campers of your dreams',
         width: 1200,
         height: 630,
@@ -31,8 +32,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       <body>
-        <Header />
-        {children}
+        <TanStackProvider>
+          <Header />
+          {children}
+        </TanStackProvider>
       </body>
     </html>
   );
