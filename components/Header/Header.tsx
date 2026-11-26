@@ -12,7 +12,6 @@ export default function Header() {
   return (
     <header className={css.header}>
       <Container className={css.section}>
-        {' '}
         <Link className={`${css.link} ${css.logo_link}`} href="/" aria-label="Home">
           <Image className={css.logo} src={logo} alt="logo" fill priority />
         </Link>
@@ -29,7 +28,7 @@ export default function Header() {
             </li>
             <li className={css.nav_item}>
               <Link
-                href="/catalog/filter/all"
+                href="/catalog"
                 className={`${css.nav_link} ${pathname.startsWith('/catalog') ? css.active : ''}`}
                 prefetch={false}
               >

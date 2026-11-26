@@ -22,3 +22,8 @@
 .h2 {
   padding: 32px auto 16px;
 }
+
+.p {
+  text-align: center;
+  white-space: pre-line;
+}

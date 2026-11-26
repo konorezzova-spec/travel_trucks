@@ -8,7 +8,7 @@ export default function Home() {
     <Container className={css.container}>
       <h1>Campers of your dreams</h1>
       <p>You can find everything you want in our catalog</p>
-      <Link href="/catalog/filter/all">View Now</Link>
+      <Link href="/catalog">View Now</Link>
     </Container>
   );
 }

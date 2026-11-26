@@ -6,6 +6,7 @@
   background-repeat: no-repeat;
   background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('/Hero.webp');
   align-items: flex-start;
+  flex-direction: column;
   font-family: var(--font-family);
   color: var(--inputs);
 

@@ -10,7 +10,7 @@ export default function Loader({ h2, p }: LoaderProps) {
     <>
       <div className={css.loader} role="status" aria-label="Loading" />
       <h2 className={css.h2}>{h2}</h2>
-      <p>{p}</p>
+      <p className={css.p}>{p}</p>
     </>
   );
 }
