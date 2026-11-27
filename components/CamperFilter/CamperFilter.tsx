@@ -24,12 +24,14 @@ export default function CamperFilter() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const capitalizeFirstLetter = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+
   const handleSubmit = (formData: FormData) => {
     const params = {
-      location: (formData.get('location') as string) || '',
-      forms: (formData.get('forms') as string) || '',
-      engines: (formData.get('engines') as string) || '',
-      transmissions: (formData.get('transmissions') as string) || '',
+      location: capitalizeFirstLetter((formData.get('location') as string).trim()),
+      form: (formData.get('form') as string) || '',
+      engine: (formData.get('engine') as string) || '',
+      transmission: (formData.get('transmission') as string) || '',
     };
     updateParams(params);
   };
@@ -56,9 +58,9 @@ export default function CamperFilter() {
   const handleClear = () => {
     updateParams({
       location: '',
-      forms: '',
-      engines: '',
-      transmissions: '',
+      form: '',
+      engine: '',
+      transmission: '',
     });
   };
 
@@ -70,7 +72,12 @@ export default function CamperFilter() {
           <svg className={css.svg} width="20" height="20" aria-hidden="true">
             <use href="/symbol-defs.svg#map" />
           </svg>
-          <input type="text" name="location" placeholder="Kyiv" />
+          <input
+            type="text"
+            name="location"
+            placeholder="Kyiv"
+            defaultValue={searchParams.get('location') ?? ''}
+          />
         </label>
 
         <h3>Filters</h3>
@@ -79,7 +86,13 @@ export default function CamperFilter() {
           <legend>Camper form</legend>
           {camperForms.map(item => (
             <label key={item.value}>
-              <input className={css.radio} type="radio" name="forms" value={item.value} />
+              <input
+                className={css.radio}
+                type="radio"
+                name="form"
+                value={item.value}
+                defaultChecked={searchParams.get('form') === item.value}
+              />
               {item.label}
             </label>
           ))}
@@ -89,7 +102,13 @@ export default function CamperFilter() {
           <legend>Engine</legend>
           {camperEngines.map(engine => (
             <label key={engine.value}>
-              <input className={css.radio} type="radio" name="engines" value={engine.value} />
+              <input
+                className={css.radio}
+                type="radio"
+                name="engine"
+                value={engine.value}
+                defaultChecked={searchParams.get('engine') === engine.value}
+              />
               {engine.label}
             </label>
           ))}
@@ -99,7 +118,13 @@ export default function CamperFilter() {
           <legend>Transmission</legend>
           {camperTransmissions.map(item => (
             <label key={item.value}>
-              <input className={css.radio} type="radio" name="transmissions" value={item.value} />
+              <input
+                className={css.radio}
+                type="radio"
+                name="transmission"
+                value={item.value}
+                defaultChecked={searchParams.get('transmission') === item.value}
+              />
               {item.label}
             </label>
           ))}

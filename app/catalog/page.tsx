@@ -6,7 +6,7 @@ export default async function CatalogPage() {
   const queryClient = new QueryClient();
 
   await queryClient.prefetchInfiniteQuery({
-    queryKey: ['Camper', { form: '', transmissions: '', engines: '' }],
+    queryKey: ['Camper', { location: '', form: '', transmission: '', engine: '' }],
     initialPageParam: 1,
     queryFn: () => fetchCampers({ page: 1, perPage: 4 }),
     getNextPageParam: lastPage => {

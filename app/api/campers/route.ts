@@ -10,19 +10,19 @@ export async function GET(request: NextRequest) {
     const page = Number(searchParams.get('page') ?? 1);
     const perPage = Number(searchParams.get('perPage') ?? 4);
 
-    const location = searchParams.get('locations') ?? undefined;
-    const forms = searchParams.get('forms') ?? undefined;
-    const transmissions = searchParams.get('transmissions') ?? undefined;
-    const engins = searchParams.get('engins') ?? undefined;
+    const location = searchParams.get('location');
+    const form = searchParams.get('form');
+    const transmission = searchParams.get('transmission');
+    const engine = searchParams.get('engine');
 
     const res = await api.get('/campers', {
       params: {
         page,
         perPage,
-        location,
-        forms,
-        transmissions,
-        engins,
+        ...(location && { location }),
+        ...(form && { form }),
+        ...(transmission && { transmission }),
+        ...(engine && { engine }),
       },
     });
 

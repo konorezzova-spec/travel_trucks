@@ -3,6 +3,7 @@ export interface Camper {
   name: string;
   price: number;
   rating: number;
+  totalReviews: number;
   location: string;
   description: string;
   form: 'alcove' | 'panel_van' | 'integrated' | 'semi_integrated';
@@ -19,7 +20,6 @@ export interface Camper {
   createdAt: string;
   updatedAt: string;
   coverImage: string;
-  totalReviews: number;
 }
 
 export interface CamperListHttpResponse {
@@ -29,3 +29,15 @@ export interface CamperListHttpResponse {
   totalPages: number;
   campers: Camper[];
 }
+
+export type CamperIdHttpResponse = Camper & {
+  gallery: [
+    {
+      id: string;
+      camperId: string;
+      thumb: string;
+      original: string;
+      order: number;
+    },
+  ];
+};

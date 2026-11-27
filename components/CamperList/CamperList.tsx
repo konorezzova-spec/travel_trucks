@@ -23,11 +23,7 @@ export default function CamperList({
         ))}
       </ul>
       {hasNextPage && (
-        <button
-          className={css.load_more}
-          onClick={() => fetchNextPage()}
-          disabled={isFetchingNextPage}
-        >
+        <button className={css.load_more} onClick={fetchNextPage} disabled={isFetchingNextPage}>
           {isFetchingNextPage ? 'Loading...' : 'Load more'}
         </button>
       )}
