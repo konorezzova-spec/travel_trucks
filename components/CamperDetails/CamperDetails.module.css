@@ -1,25 +1,22 @@
 .section {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   gap: 24px;
-  align-items: stretch;
+  align-items: flex-start;
   padding-top: 64px;
-  padding-bottom: 64px;
-}
-
-.swiper {
-  border-radius: 16px;
-  width: 50%;
-  border-radius: 16px;
-  padding: 24px;
-  background-color: var(--inputs);
+  @media screen and (min-width: 1440px) {
+    flex-direction: row;
+  }
 }
 
 .info_box {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  width: 50%;
+  @media screen and (min-width: 1440px) {
+    width: 50%;
+  }
 }
 
 .header {
@@ -37,23 +34,19 @@
   color: var(--main);
 }
 
-.title {
-}
-
-.h3 {
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 133%;
-}
 .subtitle {
   display: flex;
-  align-items: center;
   justify-content: flex-start;
-  p {
-    margin-right: 16px;
-    margin-top: 8px;
-    margin-bottom: 16px;
-  }
+  gap: 8px;
+  margin-right: 16px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+.text {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
   .star {
     fill: var(--rating);
     stroke: var(--rating);

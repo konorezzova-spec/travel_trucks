@@ -12,31 +12,33 @@ interface CamperPageProps {
   params: Promise<{ camperId: string }>;
 }
 
-// export async function generateMetadata({ params }: CamperPageProps): Promise<Metadata> {
-//   const { camperId } = await params;
+export async function generateMetadata({ params }: CamperPageProps): Promise<Metadata> {
+  const { camperId } = await params;
 
-//   const camper = await fetchCamperById(camperId);
-//   const title = camper.name;
-//   const description = camper.description;
-//   const img = camper.gallery[0].thumb;
-//   return {
-//     title: title,
-//     description: description,
-//     openGraph: {
-//       title: title,
-//       description: description,
-//       url: `${SITE_URL}/${camperId}`,
-//       images: [
-//         {
-//           url: img,
-//           width: 1200,
-//           height: 630,
-//           alt: title,
-//         },
-//       ],
-//     },
-//   };
-// }
+  console.log('Camper ID:', camperId);
+
+  const camper = await fetchCamperById(camperId);
+  const title = camper.name;
+  const description = camper.description;
+  const img = camper.gallery[0].thumb;
+  return {
+    title: title,
+    description: description,
+    openGraph: {
+      title: title,
+      description: description,
+      url: `${SITE_URL}/${camperId}`,
+      images: [
+        {
+          url: img,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+  };
+}
 
 export default async function CamperPage({ params }: CamperPageProps) {
   const { camperId } = await params;

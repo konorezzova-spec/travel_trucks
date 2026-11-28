@@ -20,6 +20,7 @@ export interface Camper {
   createdAt: string;
   updatedAt: string;
   coverImage: string;
+  gallery: Gallery;
 }
 
 export interface CamperListHttpResponse {
@@ -30,14 +31,14 @@ export interface CamperListHttpResponse {
   campers: Camper[];
 }
 
-export type CamperIdHttpResponse = Camper & {
-  gallery: [
-    {
-      id: string;
-      camperId: string;
-      thumb: string;
-      original: string;
-      order: number;
-    },
-  ];
-};
+interface Picture {
+  id: string;
+  camperId: string;
+  thumb: string;
+  original: string;
+  order: number;
+}
+
+export type Gallery = Picture[];
+
+export type CamperIdHttpResponse = Camper;

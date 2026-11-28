@@ -3,6 +3,7 @@ import { inter, manrope } from './fonts';
 import './globals.css';
 import Header from '@/components/Header/Header';
 import TanStackProvider from '@/components/TanstackProvider/TanstackProvider';
+import { Toaster } from 'react-hot-toast';
 
 const SITE_URL = process.env.SITE_URL;
 if (!SITE_URL) {
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TanStackProvider>
           <Header />
           {children}
+          <Toaster position="top-right" />
         </TanStackProvider>
       </body>
     </html>

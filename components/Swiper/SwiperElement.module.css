@@ -1,0 +1,51 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  width: 375px;
+  @media screen and (min-width: 768px) {
+    width: 638px;
+  }
+}
+
+.mySwiper2 {
+  width: 100%;
+  aspect-ratio: 638 / 505;
+  border-radius: 17px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.mySwiper {
+  width: 100%;
+  height: 144px;
+  box-sizing: border-box;
+  padding-bottom: 32px;
+}
+
+.mySwiper :global(.swiper-slide) {
+  height: 100%;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.mySwiper :global(.swiper-slide-thumb-active) {
+  opacity: 1;
+}
+
+.mySwiper .imageWrapper {
+  border-radius: 17px;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+}

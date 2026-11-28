@@ -1,6 +1,5 @@
 import css from './CamperItem.module.css';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 import { Camper } from '@/types/camper';
 import Link from 'next/link';
 
@@ -9,10 +8,6 @@ interface CamperItemProps {
 }
 
 export default function CamperItem({ item }: CamperItemProps) {
-  const router = useRouter();
-  const handleClick = () => {
-    router.push(`Campers/${item.id}`);
-  };
   return (
     <>
       <li className={css.camper_container}>

@@ -2,3 +2,19 @@
   flex: column;
   gap: 88px;
 }
+
+.reviews {
+  width: 100%;
+}
+
+.bottom_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+  padding-bottom: 64px;
+  margin-top: 24px;
+  @media screen and (min-width: 1440px) {
+    flex-direction: row;
+  }
+}

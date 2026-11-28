@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
-import { api } from '../../api';
-// import { cookies } from 'next/headers';
-import { logErrorResponse } from '../../_utils/utils';
 import { isAxiosError } from 'axios';
+import { api } from '@/app/api/api';
+import { logErrorResponse } from '@/app/api/_utils/utils';
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -10,13 +9,10 @@ type Props = {
 
 export async function GET(request: Request, { params }: Props) {
   try {
-    // const cookieStore = await cookies();
     const { id } = await params;
-    const res = await api(`/campers/${id}`, {
-      //   headers: {
-      //     Cookie: cookieStore.toString(),
-      //   },
-    });
+
+    const res = await api(`/campers/${id}/reviews`);
+
     return NextResponse.json(res.data, { status: res.status });
   } catch (error) {
     if (isAxiosError(error)) {

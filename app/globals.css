@@ -18,6 +18,9 @@
 
   --font-family: var(--inter), sans-serif;
   --second-family: var(--manrope), sans-serif;
+
+  --swiper-navigation-color: transparent;
+  --swiper-pagination-color: #fff;
 }
 
 /* @media (prefers-color-scheme: dark) {
