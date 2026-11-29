@@ -1,4 +1,4 @@
-import { CamperIdHttpResponse, CamperListHttpResponse } from '@/types/camper';
+import { Camper, CamperListHttpResponse } from '@/types/camper';
 import { nextServer } from './api';
 import { Reviews } from '@/types/reviews';
 
@@ -30,8 +30,8 @@ export const fetchCamper = async (
   return data;
 };
 
-export const fetchCamperById = async (id: string): Promise<CamperIdHttpResponse> => {
-  const { data } = await nextServer.get<CamperIdHttpResponse>(`/campers/${id}`);
+export const fetchCamperById = async (id: string): Promise<Camper> => {
+  const { data } = await nextServer.get<Camper>(`/campers/${id}`);
 
   return data;
 };
