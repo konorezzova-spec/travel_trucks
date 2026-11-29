@@ -18,6 +18,12 @@ const camperTransmissions = [
   { label: 'Automatic', value: 'automatic' },
   { label: 'Manual', value: 'manual' },
 ];
+const normalizeLocation = (value: string) => {
+  return value
+    .replace(/[^a-zA-Z]/g, '')
+    .toLowerCase()
+    .replace(/^./, char => char.toUpperCase());
+};
 
 export default function CamperFilter() {
   const router = useRouter();
@@ -77,6 +83,9 @@ export default function CamperFilter() {
             name="location"
             placeholder="Kyiv"
             defaultValue={searchParams.get('location') ?? ''}
+            onChange={e => {
+              e.target.value = normalizeLocation(e.target.value);
+            }}
           />
         </label>
 
