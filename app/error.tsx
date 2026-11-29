@@ -1,23 +1,18 @@
 'use client';
 
-import { useEffect } from 'react';
+import Container from '@/components/Container/Container';
+import { useRouter } from 'next/navigation';
 
-interface ErrorProps {
-  error: Error;
-  reset: () => void;
-}
+export default function Error({ reset }: { reset: () => void }) {
+  const router = useRouter();
 
-const Error = ({ error, reset }: ErrorProps) => {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
   return (
-    <div>
-      <h2>Помилка при завантаженні</h2>
-      <p>Виникла непередбачена помилка.</p>
-      <button onClick={reset}>Спробувати знову</button>
-    </div>
-  );
-};
+    <Container>
+      <h1>Something went wrong</h1>
+      <p>An unexpected error occurred.</p>
 
-export default Error;
+      <button onClick={reset}>Try again</button>
+      <button onClick={() => router.push('/')}>Go to homepage</button>
+    </Container>
+  );
+}

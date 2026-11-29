@@ -1,0 +1,81 @@
+.inputWrapper {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--white);
+
+  transition: border-color 0.3s ease-in-out;
+}
+
+.inputWrapper input {
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  padding: 18px;
+  width: 100%;
+  height: 60px;
+  background-color: var(--inputs);
+  color: var(--main);
+  caret-color: var(--main);
+  cursor: text;
+}
+
+.error input {
+  border: 1px solid var(--error);
+  background-color: var(--error-backgr);
+  color: var(--main);
+  caret-color: var(--main);
+}
+
+.label {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  padding: 0 8px;
+  background-color: var(--white);
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* Це перевизначає стандартну заливку Chrome для автоматично заповнених полів. */
+.inputWrapper input:-webkit-autofill,
+.inputWrapper input:-webkit-autofill:hover,
+.inputWrapper input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--inputs) inset;
+  -webkit-text-fill-color: var(--main);
+  caret-color: var(--main);
+}
+.error input:-webkit-autofill,
+.error input:-webkit-autofill:hover,
+.error input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--error-backgr) inset;
+  -webkit-text-fill-color: var(--main);
+  caret-color: var(--main);
+}
+
+.error .label {
+  border-radius: 8px;
+  background-color: var(--error-backgr);
+  color: var(--error);
+}
+
+.errorMessage {
+  margin-top: 4px;
+  color: var(--error);
+  font-size: 16px;
+}
+
+.errorIcon {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 2px solid var(--error);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--error);
+}
