@@ -7,7 +7,7 @@ interface Props {
 }
 
 export default function CustomInput({ name, placeholder }: Props) {
-  const [field, meta] = useField(name);
+  const [field, meta] = useField<string>(name);
 
   const hasError = meta.touched && Boolean(meta.error);
 

@@ -33,4 +33,5 @@
 .load_more:hover,
 .load_more:focus-visible {
   border: 1px solid var(--green-hover);
+  background-color: var(--white);
 }

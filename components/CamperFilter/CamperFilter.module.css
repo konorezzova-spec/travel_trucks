@@ -155,4 +155,5 @@
 .clear:hover,
 .clear:focus-visible {
   border: 1px solid var(--green-hover);
+  background-color: var(--white);
 }
