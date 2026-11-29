@@ -7,6 +7,10 @@ interface CamperDetailsProps {
 }
 
 export default function CamperDetails({ camper }: CamperDetailsProps) {
+  const formattedText = (text: string) => {
+    return text.length === 2 ? text.toUpperCase() : text.charAt(0).toUpperCase() + text.slice(1);
+  };
+
   return (
     <>
       <section className={css.section}>
@@ -42,7 +46,7 @@ export default function CamperDetails({ camper }: CamperDetailsProps) {
             <ul className={css.params}>
               {camper.amenities?.map((item, index) => (
                 <li key={index} className={css.params_item}>
-                  {item}
+                  {formattedText(item)}
                 </li>
               ))}
             </ul>

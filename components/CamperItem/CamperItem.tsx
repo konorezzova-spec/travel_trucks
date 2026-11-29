@@ -63,12 +63,14 @@ export default function CamperItem({ item }: CamperItemProps) {
             <li className={css.params_item}>
               <svg className={css.svg} width="20" height="20" aria-hidden="true">
                 <use href="/symbol-defs.svg/#form" />
-              </svg>{' '}
+              </svg>
               <span>{item.form}</span>
             </li>
           </ul>
 
-          <Link href={`/catalog/${item.id}`}>Load more</Link>
+          <Link href={`/catalog/${item.id}`} target="blanc">
+            Load more
+          </Link>
         </div>
       </li>
     </>

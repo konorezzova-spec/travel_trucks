@@ -6,8 +6,9 @@
   --badges: #f2f4f7;
   --gray: #6c717b;
   --gray-light: #dadde1;
-  --button: #e44848;
-  --button-hover: #d84343;
+  --error: #e44848;
+  --error-hover: #d84343;
+  --error-backgr: #ffdfdf;
   --rating: #ffc531;
   --grey-green: #829b91;
   --olive: #f0f1f1;
@@ -20,7 +21,6 @@
   --second-family: var(--manrope), sans-serif;
 
   --swiper-navigation-color: transparent;
-  --swiper-pagination-color: #fff;
 }
 
 /* @media (prefers-color-scheme: dark) {

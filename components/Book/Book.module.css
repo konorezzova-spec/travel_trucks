@@ -27,23 +27,8 @@
   line-height: 150%;
   color: var(--gray);
 
-  input {
-    border: none;
-    border-radius: 12px;
-    padding: 18px 337px 18px 18px;
-    width: 100%;
-    height: 60px;
-    background-color: var(--inputs);
-    color: var(--main);
-    caret-color: var(--main);
-    cursor: text;
-  }
   button {
     margin-top: 10px;
     width: 100%;
   }
-}
-
-.error {
-  color: var(--button);
 }

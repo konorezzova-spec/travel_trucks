@@ -40,5 +40,3 @@ interface Picture {
 }
 
 export type Gallery = Picture[];
-
-export type CamperIdHttpResponse = Camper;

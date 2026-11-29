@@ -49,8 +49,7 @@ export default function CatalogPageClient() {
           ) : (
             <NotFound />
           )}
-        </Container>
-        <Container className={css.processing}>
+
           {isLoading && (
             <Modal>
               <Loader
@@ -60,7 +59,7 @@ export default function CatalogPageClient() {
               />
             </Modal>
           )}
-          {isError && <p>Помилка завантаження: {error.message}</p>}
+          {isError && <p>Failed to load campers</p>}
         </Container>
       </main>
     </>

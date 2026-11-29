@@ -6,6 +6,7 @@ import css from './Book.module.css';
 import { BookCamper } from '@/lib/api/clientApi';
 import toast from 'react-hot-toast';
 import axios from 'axios';
+import CustomInput from './CustomInput';
 
 interface BookProps {
   camperId: string;
@@ -58,11 +59,9 @@ export default function Book({ camperId }: BookProps) {
       <Formik initialValues={initialValues} validationSchema={schema} onSubmit={handleSubmit}>
         {({ isSubmitting }) => (
           <Form className={css.form}>
-            <Field type="text" name="name" placeholder="Name&#42;" />
-            <ErrorMessage name="name" component="span" className={css.error} />
+            <CustomInput name="name" placeholder="Name&#42;" />
 
-            <Field type="email" name="email" placeholder="Email&#42;" />
-            <ErrorMessage name="email" component="span" className={css.error} />
+            <CustomInput name="email" placeholder="Email&#42;" />
 
             <button type="submit" disabled={isSubmitting}>
               {isSubmitting ? 'Sending...' : 'Send'}

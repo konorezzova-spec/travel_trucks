@@ -1,7 +1,6 @@
 .form {
   border-radius: 20px;
   padding: 24px;
-  flex-shrink: 0;
   width: 360px;
   height: auto;
   background-color: var(--inputs);
@@ -12,6 +11,9 @@
   line-height: 150%;
   color: var(--main);
 
+  @media screen and (min-width: 1440px) {
+    align-self: flex-start;
+  }
   h3 {
     font-weight: 600;
     font-size: 20px;
