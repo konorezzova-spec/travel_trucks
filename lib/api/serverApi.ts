@@ -1,7 +1,8 @@
 import { cookies } from 'next/headers';
 import { nextServer } from './api';
-import { FetchCamperParams } from './clientApi';
+import type { FetchCamperParams } from './clientApi';
 import { Camper, CamperListHttpResponse } from '@/types/camper';
+import { Filters } from '@/types/filters';
 
 export const fetchCampers = async (
   fetchParams: FetchCamperParams
@@ -34,5 +35,15 @@ export const fetchCamperById = async (id: string): Promise<Camper> => {
     },
   });
 
+  return data;
+};
+
+export const fetchFilters = async (): Promise<Filters> => {
+  const cookieStore = await cookies();
+  const { data } = await nextServer.get<Filters>('/campers/filters', {
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
+  });
   return data;
 };

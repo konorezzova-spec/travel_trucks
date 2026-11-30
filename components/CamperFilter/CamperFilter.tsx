@@ -1,40 +1,36 @@
 import { usePathname, useSearchParams } from 'next/navigation';
 import css from './CamperFilter.module.css';
 import { useRouter } from 'next/navigation';
+import { Filters } from '@/types/filters';
 
-const camperForms = [
-  { label: 'Alcove', value: 'alcove' },
-  { label: 'Panel Van', value: 'panel_van' },
-  { label: 'Integrated', value: 'integrated' },
-  { label: 'Semi Integrated', value: 'semi_integrated' },
-];
-const camperEngines = [
-  { label: 'Diesel', value: 'diesel' },
-  { label: 'Petrol', value: 'petrol' },
-  { label: 'Hybrid', value: 'hybrid' },
-  { label: 'Electric', value: 'electric' },
-];
-const camperTransmissions = [
-  { label: 'Automatic', value: 'automatic' },
-  { label: 'Manual', value: 'manual' },
-];
-const normalizeLocation = (value: string) => {
+const normalizeValue = (value: string) => {
   return value
-    .replace(/[^a-zA-Z]/g, '')
+    .replace(/_/g, ' ')
     .toLowerCase()
-    .replace(/^./, char => char.toUpperCase());
+    .replace(/\b[a-z]/g, char => char.toUpperCase());
+};
+const getFilterOptions = (values: string[]) => {
+  return values.map(value => ({
+    label: normalizeValue(value),
+    value,
+  }));
 };
 
-export default function CamperFilter() {
+interface CamperFilterProps {
+  filters: Filters;
+}
+export default function CamperFilter({ filters }: CamperFilterProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const capitalizeFirstLetter = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+  const camperForms = getFilterOptions(filters.forms);
+  const camperEngines = getFilterOptions(filters.engines);
+  const camperTransmissions = getFilterOptions(filters.transmissions);
 
   const handleSubmit = (formData: FormData) => {
     const params = {
-      location: capitalizeFirstLetter((formData.get('location') as string).trim()),
+      location: (formData.get('location') as string).trim(),
       form: (formData.get('form') as string) || '',
       engine: (formData.get('engine') as string) || '',
       transmission: (formData.get('transmission') as string) || '',
@@ -84,7 +80,7 @@ export default function CamperFilter() {
             placeholder="Kyiv"
             defaultValue={searchParams.get('location') ?? ''}
             onChange={e => {
-              e.target.value = normalizeLocation(e.target.value);
+              e.target.value = normalizeValue(e.target.value);
             }}
           />
         </label>
