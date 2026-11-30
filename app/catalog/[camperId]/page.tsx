@@ -15,11 +15,9 @@ interface CamperPageProps {
 export async function generateMetadata({ params }: CamperPageProps): Promise<Metadata> {
   const { camperId } = await params;
 
-  console.log('Camper ID:', camperId);
-
   const camper = await fetchCamperById(camperId);
   const title = camper.name;
-  const description = camper.description;
+  const description = camper.description?.slice(0, 160) ?? '';
   const img = camper.gallery[0].thumb;
   return {
     title: title,
@@ -27,7 +25,7 @@ export async function generateMetadata({ params }: CamperPageProps): Promise<Met
     openGraph: {
       title: title,
       description: description,
-      url: `${SITE_URL}/${camperId}`,
+      url: `${SITE_URL}/catalog/${camperId}`,
       images: [
         {
           url: img,

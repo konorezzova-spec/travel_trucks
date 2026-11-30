@@ -80,7 +80,7 @@ export default function CamperFilter({ filters }: CamperFilterProps) {
             placeholder="Kyiv"
             defaultValue={searchParams.get('location') ?? ''}
             onChange={e => {
-              e.target.value = normalizeValue(e.target.value);
+              e.target.value = normalizeValue(e.target.value.replace(/[^a-z]/gi, ''));
             }}
           />
         </label>

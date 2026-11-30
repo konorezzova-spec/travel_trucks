@@ -47,6 +47,8 @@ export default function SwiperElement({ gallery = [] }: SwiperElementProps) {
                   fill
                   unoptimized
                   sizes="(max-width: 768px) 100vw, 50vw"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
                 />
               </div>
             </SwiperSlide>

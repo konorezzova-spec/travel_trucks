@@ -49,4 +49,8 @@
   a:focus-visible {
     background: var(--green-hover);
   }
+
+  a:active {
+    transform: translateY(1px);
+  }
 }
