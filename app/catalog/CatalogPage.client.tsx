@@ -41,32 +41,30 @@ export default function CatalogPageClient({ filters }: CatalogPageClientProps) {
 
   return (
     <>
-      <main>
-        <Container className={css.container}>
-          <CamperFilter filters={filters} />
-          {campers.length > 0 ? (
-            <CamperList
-              campers={campers}
-              fetchNextPage={fetchNextPage}
-              isFetchingNextPage={isFetchingNextPage}
-              hasNextPage={hasNextPage}
-            />
-          ) : (
-            <NotFound />
-          )}
+      <Container className={css.container}>
+        <CamperFilter filters={filters} />
+        {campers.length > 0 ? (
+          <CamperList
+            campers={campers}
+            fetchNextPage={fetchNextPage}
+            isFetchingNextPage={isFetchingNextPage}
+            hasNextPage={hasNextPage}
+          />
+        ) : (
+          <NotFound />
+        )}
 
-          {isLoading && (
-            <Modal>
-              <Loader
-                h2="Loading tracks..."
-                p="Please wait while we fetch the best
+        {isLoading && (
+          <Modal>
+            <Loader
+              h2="Loading tracks..."
+              p="Please wait while we fetch the best
                 travel trucks for you"
-              />
-            </Modal>
-          )}
-          {isError && <p>Failed to load campers</p>}
-        </Container>
-      </main>
+            />
+          </Modal>
+        )}
+        {isError && <p>Failed to load campers</p>}
+      </Container>
     </>
   );
 }

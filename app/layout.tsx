@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <TanStackProvider>
           <Header />
-          {children}
+          <main>{children}</main>
           <Toaster position="top-right" />
         </TanStackProvider>
       </body>

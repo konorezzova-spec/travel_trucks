@@ -94,6 +94,10 @@ button:focus {
   background-color: var(--green-hover);
 }
 
+button:active {
+  transform: translateY(1px);
+}
+
 h2 {
   font-weight: 600;
   font-size: 24px;

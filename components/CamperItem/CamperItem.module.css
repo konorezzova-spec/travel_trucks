@@ -71,6 +71,10 @@
     background: var(--green-hover);
   }
 
+  a:active {
+    transform: translateY(1px);
+  }
+
   svg {
     margin-right: 4px;
     fill: var(--main);
