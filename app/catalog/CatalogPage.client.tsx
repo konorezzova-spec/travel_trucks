@@ -1,6 +1,5 @@
 'use client';
 
-import CamperFilter from '@/components/CamperFilter/CamperFilter';
 import CamperList from '@/components/CamperList/CamperList';
 import { fetchCamper } from '@/lib/api/clientApi';
 import { Camper } from '@/types/camper';
@@ -11,8 +10,14 @@ import Container from '@/components/Container/Container';
 import NotFound from '@/components/NotFound/NotFound';
 import Loader from '@/components/Loader/Loader';
 import Modal from '@/components/Modal/Modal';
+import { Filters } from '@/types/filters';
+import CamperFilter from '@/components/CamperFilter/CamperFilter';
 
-export default function CatalogPageClient() {
+interface CatalogPageClientProps {
+  filters: Filters;
+}
+
+export default function CatalogPageClient({ filters }: CatalogPageClientProps) {
   const searchParams = useSearchParams();
 
   const location = searchParams.get('location') ?? '';
@@ -20,7 +25,7 @@ export default function CatalogPageClient() {
   const transmission = searchParams.get('transmission') ?? '';
   const engine = searchParams.get('engine') ?? '';
 
-  const { data, isLoading, isError, error, fetchNextPage, hasNextPage, isFetchingNextPage } =
+  const { data, isLoading, isError, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useInfiniteQuery({
       queryKey: ['Camper', { location, form, transmission, engine }],
       initialPageParam: 1,
@@ -38,7 +43,7 @@ export default function CatalogPageClient() {
     <>
       <main>
         <Container className={css.container}>
-          <CamperFilter />
+          <CamperFilter filters={filters} />
           {campers.length > 0 ? (
             <CamperList
               campers={campers}

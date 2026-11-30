@@ -3,6 +3,8 @@
   border-radius: 16px;
   padding: 44px;
   width: 100%;
+  max-width: 888px;
+  margin: 0 auto;
   @media screen and (min-width: 1440px) {
     width: 50%;
   }
