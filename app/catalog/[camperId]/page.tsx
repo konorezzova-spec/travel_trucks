@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: CamperPageProps): Promise<Met
   const camper = await fetchCamperById(camperId);
   const title = camper.name;
   const description = camper.description?.slice(0, 160) ?? '';
-  const img = camper.gallery[0].thumb;
+  const img = camper.gallery?.[0]?.thumb;
   return {
     title: title,
     description: description,

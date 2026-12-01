@@ -27,16 +27,18 @@ export const fetchCampers = async (
   return data;
 };
 
-export const fetchCamperById = async (id: string): Promise<Camper> => {
+//Це дозволить повторно використати результат однакового виклику під час одного серверного рендерингу.
+import { cache } from 'react';
+
+export const fetchCamperById = cache(async (id: string): Promise<Camper> => {
   const cookieStore = await cookies();
+
   const { data } = await nextServer.get<Camper>(`/campers/${id}`, {
-    headers: {
-      Cookie: cookieStore.toString(),
-    },
+    headers: { Cookie: cookieStore.toString() },
   });
 
   return data;
-};
+});
 
 export const fetchFilters = async (): Promise<Filters> => {
   const cookieStore = await cookies();
