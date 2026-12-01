@@ -107,5 +107,12 @@ API_URL=https://campers-api.goit.study
 
 ## Author
 
-Individual educational project developed to practice modern frontend development with Next.js,
-React, and TypeScript.
+## Author
+
+This is an individual educational project developed to practice modern frontend development with
+Next.js, React, and TypeScript.
+
+**Yuliia Zaika** — Junior Full-Stack Developer
+
+- GitHub: [@konorezzova-spec](https://github.com/konorezzova-spec)
+- LinkedIn: [LinkedIn Profile](https://www.linkedin.com/in/yuliia-zaika)
