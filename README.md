@@ -107,8 +107,6 @@ API_URL=https://campers-api.goit.study
 
 ## Author
 
-## Author
-
 This is an individual educational project developed to practice modern frontend development with
 Next.js, React, and TypeScript.
 
