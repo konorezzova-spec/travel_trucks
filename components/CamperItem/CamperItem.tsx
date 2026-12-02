@@ -27,8 +27,8 @@ export default function CamperItem({ item }: CamperItemProps) {
 
         <div className={css.info}>
           <div className={css.title}>
-            <h3>{item.name}</h3>
-            <h3>{`€${item.price}`}</h3>
+            <h2>{item.name}</h2>
+            <h2>{`€${item.price}`}</h2>
           </div>
 
           <div className={css.subtitle}>
@@ -69,7 +69,7 @@ export default function CamperItem({ item }: CamperItemProps) {
           </ul>
 
           <Link href={`/catalog/${item.id}`} target="blanc">
-            Load more
+            Show more
           </Link>
         </div>
       </li>

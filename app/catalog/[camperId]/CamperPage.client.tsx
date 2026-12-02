@@ -39,7 +39,11 @@ export default function CamperClient({ camperId }: CamperClientProps) {
       )}
       {isLoading && (
         <Modal>
-          <Loader h2="Loading..." p="Please wait." />
+          <Loader
+            h2="Loading tracks..."
+            p="Please wait while we fetch the best
+                travel trucks for you"
+          />
         </Modal>
       )}
       {isError && <p>Failed to load camper</p>}
