@@ -5,7 +5,7 @@ import not_found from '/public/not-found.png';
 import Container from '@/components/Container/Container';
 
 export const metadata: Metadata = {
-  title: '404 - Page not found | NoteHub',
+  title: '404 - Page not found | Travel Trucks',
   description: 'Sorry, the page you are looking for does not exist.',
 };
 
