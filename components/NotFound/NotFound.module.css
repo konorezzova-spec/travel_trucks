@@ -56,7 +56,6 @@
   height: 56px;
   border-radius: 200px;
   background-color: var(--grey-green);
-  margin-bottom: 16px;
 
   transition: background-color 0.3s ease-in-out;
 }
